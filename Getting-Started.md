@@ -1,6 +1,6 @@
 Installation
 --------------------------------
-PowerBridge is available as a NuGet package. You can install it from Visual Studio's NuGet Package Manager UI, or from the package manager console:
+PowerBridge is available as a [NuGet package](https://www.nuget.org/packages/PowerBridge/). You can install it from Visual Studio's NuGet Package Manager UI, or from the package manager console:
 
     PM> Install-Package PowerBridge
 
