@@ -11,7 +11,7 @@ PowerBridge solves this by hosting PowerShell, turning your PowerShell scripts i
 Benefits and features:
 - The Write-Host, Write-Warning, Write-Verbose and Write-Error cmdlets integrate with MSBuild as expected.
 - When invoking a PS1 file that causes a terminating or non-terminating error, and the PS1 file is part of the solution, double-click the corresponding entry in Visual Studio's Error List will take you the file/line that caused the error.
-- The build tasks are loaded into a separate AppDomain, allowing you to load and reflect over compiled assemblies without having them locked on subsequent builds.
+- The build tasks are loaded into separate AppDomains, allowing you to load and reflect over compiled assemblies without having them locked on subsequent builds.
 - Perfect for replacing your build-time T4 code generation...[here-strings](http://blogs.msdn.com/b/powershell/archive/2006/07/15/variable-expansion-in-strings-and-herestrings.aspx), anyone?
 
 How do I get started?
