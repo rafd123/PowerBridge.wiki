@@ -26,14 +26,16 @@ You aren't limited to one-liners. You can embed non-trivial expressions like so:
 
     <Target Name="BeforeBuild">
       <PropertyGroup>
-        <Script><![CDATA[
+        <Script>
+        <![CDATA[
           function LostInSpace
           {
               Write-Warning 'Danger, Will Robinson!'
           }
               
           LostInSpace
-        ]]></Script>
+        ]]>
+        </Script>
       </PropertyGroup>
       <InvokePowerShell Expression="$(Script)" />
     </Target>
