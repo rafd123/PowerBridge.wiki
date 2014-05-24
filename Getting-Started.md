@@ -40,8 +40,14 @@ You aren't limited to one-liners. You can embed non-trivial expressions like so:
       <InvokePowerShell Expression="$(Script)" />
     </Target>
 
-Finally, if you want to invoke a PS1 file, add something similar to the following:
+If you want to invoke a PS1 file, add something similar to the following:
 
     <Target Name="BeforeBuild">
-      <InvokePowerShell Expression="&amp; '$(ProjectDir)SomeDirectory\SomeFile.ps1'" />
+      <InvokePowerShell File="$(ProjectDir)SomeDirectory\SomeFile.ps1" />
+    </Target>
+
+Finally, if you want to pass arguments to a PS1 file, add something similar to the following:
+
+    <Target Name="BeforeBuild">
+      <InvokePowerShell File="$(ProjectDir)SomeDirectory\SomeFile.ps1" Arguments="-SomeArg1 Foo -SomeArg2 Bar" />
     </Target>
