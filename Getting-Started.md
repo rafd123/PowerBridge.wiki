@@ -28,7 +28,8 @@ To leverage a build property, simply declare it as a script parameter. For examp
 
     param
     (
-        # When the script is called, $ProjectDir will contain the value of the MSBuild ProjectDir property
+        # When the script is called, $ProjectDir will contain
+        # the value of the MSBuild ProjectDir property
         $ProjectDir
     )
 
