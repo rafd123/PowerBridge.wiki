@@ -4,50 +4,37 @@ PowerBridge is available as a [NuGet package](https://www.nuget.org/packages/Pow
 
     PM> Install-Package PowerBridge
 
-Doing so will automatically import PowerBridge into your *proj file; you'll see something like this towards the top:
+Doing so will:
+- Automatically import the necessary MSBuild gunk into your project file.
+- Add a the following scripts to your project file *
+    - .BuildScripts\BeforeBuild.ps1
+    - .BuildScripts\AfterBuild.ps1
 
-    <Import Project="packages\PowerBridge.1.0.5246.36932\build\PowerBridge.props" Condition="Exists('packages\PowerBridge.1.0.5246.36932\build\PowerBridge.props')" />
-
-Note that PowerBridge is a per-project NuGet package, so add it to any projects you wish to call PowerShell from.
-
-Also note that if there are updates to the PowerBridge NuGet package, the NuGet package manager will manage the paths for you as you apply the update. To reap this benefit, avoid manually importing PowerBridge; always add it via the NuGet package manager.
+\* The build BeforeBuild.ps1 and AfterBuild.ps1 files are only added if:
+- They don't already exist
+- You haven't manually added the InvokePowerShell build task to your project, which was required prior to version 1.3.
 
 Invoking PowerShell from within Your Project
 --------------------------------
-Open up your *proj file within a text editor and add something like the following towards the bottom:
+Simply edit the .BuildScripts\BeforeBuild.ps1 and .BuildScripts\AfterBuild.ps1 to your liking.
 
-    <Target Name="BeforeBuild">
-      <InvokePowerShell Expression="Write-Warning 'The following project smells funny: $(ProjectName)'" />
-    </Target>
+If you don't need one, delete it.
 
-Note that the "BeforeBuild" target name is a pre-defined Visual Studio build target. For more examples, see [How to: Extend the Visual Studio Build Process](http://msdn.microsoft.com/en-us/library/ms366724.aspx).
+Using MSBuild Properties in your PowerShell scripts
+--------------------------------
+PowerBridge will automatically pass well-known Visual Studio and MSBuild build properties to BeforeBuild.ps1 and AfterBuild.ps1.
 
-You aren't limited to one-liners. You can embed non-trivial expressions like so:
+To leverage a build property, simply declare it as a script parameter. For example:
 
-    <Target Name="BeforeBuild">
-      <PropertyGroup>
-        <Script>
-        <![CDATA[
-          function LostInSpace
-          {
-              Write-Warning 'Danger, Will Robinson!'
-          }
-              
-          LostInSpace
-        ]]>
-        </Script>
-      </PropertyGroup>
-      <InvokePowerShell Expression="$(Script)" />
-    </Target>
+    param
+    (
+        # When the script is called, $ProjectDir will contain the value of the MSBuild ProjectDir property
+        $ProjectDir
+    )
 
-If you want to invoke a PS1 file, add something similar to the following:
+    # The rest of your script goes here.
 
-    <Target Name="BeforeBuild">
-      <InvokePowerShell File="$(ProjectDir)SomeDirectory\SomeFile.ps1" />
-    </Target>
-
-Finally, if you want to pass arguments to a PS1 file, add something similar to the following:
-
-    <Target Name="BeforeBuild">
-      <InvokePowerShell File="$(ProjectDir)SomeDirectory\SomeFile.ps1" Arguments="-SomeArg1 Foo -SomeArg2 Bar" />
-    </Target>
+To get a full list of MSBuild properties that PowerBridge supports, see:
+- [Macros for Build Commands and Properties](http://msdn.microsoft.com/en-us/library/c02as0cs.aspx)
+- [Common MSBuild Project Properties](http://msdn.microsoft.com/en-us/library/bb629394.aspx)
+- [MSBuild Reserved and Well-Known Properties](http://msdn.microsoft.com/en-us/library/ms164309.aspx)
