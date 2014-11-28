@@ -6,7 +6,7 @@ PowerBridge is available as a [NuGet package](https://www.nuget.org/packages/Pow
 
 Doing so will:
 - Automatically import the necessary MSBuild gunk into your project file.
-- Add a the following scripts to your project file *
+- Adds the following scripts to your project file *
     - .BuildScripts\BeforeBuild.ps1
     - .BuildScripts\AfterBuild.ps1
 
