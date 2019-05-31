@@ -9,7 +9,7 @@ It's often tempting to call powershell.exe directly from within MSBuild via the 
 PowerBridge solves this by hosting PowerShell, turning your PowerShell scripts into first-class MSBuild citizens.
 
 Benefits and features:
-- The Write-Host, Write-Warning, Write-Verbose and Write-Error cmdlets integrate with MSBuild as expected.
+- The `Write-Host`, `Write-Warning`, `Write-Verbose` and `Write-Error` cmdlets integrate with MSBuild as expected.
 - When invoking a PS1 file that causes a warning or an error, and the PS1 file is part of the solution, double-clicking the corresponding entry in Visual Studio's Error List will take you the file/line that caused the warning or error.
 - The standard custom-build formatted messages (see http://msdn.microsoft.com/en-us/library/yxkt8b26.aspx) are honored so that scripts can write warnings/errors that refer to other files that were the source of the issue.
 - The build tasks are loaded into separate AppDomains, allowing you to load and reflect over compiled assemblies without having them locked on subsequent builds.
